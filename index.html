@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>LaunchLearn LMS Portal</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Top navigation -->
+  <header class="nav">
+    <div class="nav-left">
+      <div class="logo">LaunchLearn</div>
+      <nav class="nav-links">
+        <a href="#courses">Courses</a>
+        <a href="#bundles">Bundles</a>
+        <a href="#events">Live</a>
+        <a href="#about">About</a>
+      </nav>
+    </div>
+    <div class="nav-right">
+      <div id="userInfo" class="user-info hidden"></div>
+      <button id="loginBtn" class="btn btn-outline">Login</button>
+      <button id="signupBtn" class="btn btn-primary">Sign up</button>
+      <button id="logoutBtn" class="btn btn-outline hidden">Logout</button>
+    </div>
+  </header>
+
+  <!-- Hero / search -->
+  <section class="hero">
+    <div class="hero-text">
+      <h1>Upskill with Mentor-led Courses</h1>
+      <p>Browse curated programs in Computer Science, Management, and more.</p>
+      <div class="hero-search">
+        <input id="searchInput" type="text" placeholder="Search courses, e.g. Web Development" />
+        <button id="searchBtn" class="btn btn-primary">Search</button>
+      </div>
+      <div class="hero-tags">
+        <span class="tag">Machine Learning</span>
+        <span class="tag">Web Development</span>
+        <span class="tag">Data Science</span>
+        <span class="tag">Digital Marketing</span>
+      </div>
+    </div>
+    <div class="hero-stats">
+      <div class="stat-card">
+        <h2 id="statCourses">0</h2>
+        <p>Courses</p>
+      </div>
+      <div class="stat-card">
+        <h2>4+</h2>
+        <p>Categories</p>
+      </div>
+      <div class="stat-card">
+        <h2>Mentor</h2>
+        <p>Led Programs</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Filters -->
+  <section class="filters">
+    <div class="filters-left">
+      <label>
+        Category:
+        <select id="categoryFilter">
+          <option value="all">All</option>
+          <option value="Computer Science">Computer Science</option>
+          <option value="Management">Management</option>
+          <option value="Biotechnology">Biotechnology</option>
+          <option value="Crash">Accelerex Crash Courses</option>
+        </select>
+      </label>
+
+      <label>
+        Type:
+        <select id="typeFilter">
+          <option value="all">All</option>
+          <option value="Course">Course</option>
+          <option value="Live event">Live event</option>
+          <option value="Ebook">Ebook</option>
+        </select>
+      </label>
+    </div>
+    <div class="filters-right">
+      <label>
+        Sort:
+        <select id="sortSelect">
+          <option value="alpha">A–Z</option>
+          <option value="category">By category</option>
+        </select>
+      </label>
+    </div>
+  </section>
+
+  <!-- Course grid -->
+  <main id="courses" class="course-layout">
+    <aside class="sidebar">
+      <h3>Categories</h3>
+      <ul class="sidebar-list">
+        <li data-cat="Computer Science" class="active">Computer Science</li>
+        <li data-cat="Management">Management</li>
+        <li data-cat="Biotechnology">Biotechnology</li>
+        <li data-cat="Crash">Accelerex Crash Courses</li>
+        <li data-cat="all">Other products</li>
+      </ul>
+
+      <h3 class="sidebar-title">Role panel</h3>
+      <div class="role-panel">
+        <label for="roleSelect">Login as (demo):</label>
+        <select id="roleSelect">
+          <option value="student">Student</option>
+          <option value="instructor">Instructor</option>
+          <option value="admin">Admin</option>
+          <option value="contentCreator">Content Creator</option>
+        </select>
+        <button id="applyRoleBtn" class="btn btn-small">Apply</button>
+        <p class="role-hint" id="roleHint"></p>
+      </div>
+    </aside>
+
+    <section class="cards-area">
+      <div class="cards-header">
+        <div>
+          <h2 id="cardsTitle">Computer Science</h2>
+          <p id="cardsSubtitle" class="muted">Showing mentor-led and blended programs.</p>
+        </div>
+        <div id="cardsCount" class="muted"></div>
+      </div>
+
+      <div id="courseGrid" class="course-grid">
+        <!-- JS injects cards here -->
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer id="about" class="footer">
+    <div class="footer-content">
+      <div class="footer-section">
+        <h3>About LaunchLearn</h3>
+        <p>LaunchLearn is a cutting-edge learning management system designed to provide mentor-led courses and blended learning experiences across various domains.</p>
+      </div>
+      <div class="footer-section">
+        <h3>Contact Us</h3>
+        <p>Email:LaunchLearn343434@gmail.com
+  </footer>
+
+  <!-- Fake login modal -->
+  <div id="authModal" class="modal hidden">
+    <div class="modal-content">
+      <button id="closeModalBtn" class="modal-close">×</button>
+      <h2>Login to LaunchLearn</h2>
+      <p class="muted">This is a front-end demo. Login is simulated in the browser.</p>
+      <label>
+        Email
+        <input id="authEmail" type="email" placeholder="you@example.com" />
+      </label>
+      <label>
+        Password
+        <input id="authPassword" type="password" placeholder="••••••••" />
+      </label>
+      <label>
+        Role
+        <select id="authRole">
+          <option value="student">Student</option>
+          <option value="instructor">Instructor</option>
+          <option value="admin">Admin</option>
+          <option value="contentCreator">Content Creator</option>
+        </select>
+      </label>
+      <button id="authSubmitBtn" class="btn btn-primary">Login</button>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
